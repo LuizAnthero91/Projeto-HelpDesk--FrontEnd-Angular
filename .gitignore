@@ -1,0 +1,134 @@
+```gitignore
+# =========================================================
+# ARQUIVOS SENSÍVEIS / SEGREDOS
+# =========================================================
+
+# Variáveis de ambiente
+.env
+.env.*
+*.env
+
+# Arquivos locais de configuração
+application-local.properties
+application-local.yml
+application-dev.properties
+application-dev.yml
+application-prod.properties
+application-prod.yml
+application-secret.properties
+application-secret.yml
+
+# Configurações sensíveis dentro do Spring
+src/main/resources/application-local.properties
+src/main/resources/application-local.yml
+src/main/resources/application-dev.properties
+src/main/resources/application-dev.yml
+src/main/resources/application-prod.properties
+src/main/resources/application-prod.yml
+src/main/resources/application-secret.properties
+src/main/resources/application-secret.yml
+
+# Arquivos de chaves, certificados e tokens
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.jks
+*.keystore
+*.truststore
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+
+# Tokens e credenciais diversas
+credentials.json
+secrets.json
+secret.json
+firebase-key.json
+service-account.json
+google-credentials.json
+
+# =========================================================
+# JAVA / SPRING BOOT / MAVEN
+# =========================================================
+
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+
+# Logs
+*.log
+logs/
+log/
+
+# Banco local / arquivos gerados
+*.db
+*.sqlite
+*.sqlite3
+h2/
+data/
+
+# =========================================================
+# IDEs
+# =========================================================
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# VS Code
+.vscode/
+
+# Eclipse / STS
+.apt_generated/
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+
+# =========================================================
+# ANGULAR / NODE
+# =========================================================
+
+node_modules/
+dist/
+.angular/
+.cache/
+coverage/
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# =========================================================
+# SISTEMA OPERACIONAL
+# =========================================================
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================================================
+# ARQUIVOS TEMPORÁRIOS
+# =========================================================
+
+*.tmp
+*.bak
+*.swp
+```

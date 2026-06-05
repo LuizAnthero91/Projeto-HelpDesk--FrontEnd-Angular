@@ -1,0 +1,30 @@
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-icon">LC</span>
+      <div>
+        <h1>HelpDesk</h1>
+        <p>Industrial</p>
+      </div>
+    </div>
+
+    <nav class="menu">
+      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/chamados" routerLinkActive="active">Chamados</a>
+      <a routerLink="/chamados/novo" routerLinkActive="active">Novo Chamado</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <header class="topbar">
+      <div>
+        <h2>Sistema de Chamados</h2>
+        <p>Controle de ocorrências, suporte e manutenção</p>
+      </div>
+    </header>
+
+    <section class="page">
+      <router-outlet></router-outlet>
+    </section>
+  </main>
+</div>

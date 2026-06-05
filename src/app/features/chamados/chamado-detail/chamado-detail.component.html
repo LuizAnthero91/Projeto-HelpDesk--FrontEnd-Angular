@@ -1,0 +1,56 @@
+<a routerLink="/chamados" class="back-link">← Voltar para chamados</a>
+
+<div *ngIf="carregando" class="alert info">Carregando chamado...</div>
+<div *ngIf="erro" class="alert error">{{ erro }}</div>
+
+<div *ngIf="chamado" class="detail-card">
+  <div class="detail-header">
+    <div>
+      <h1>{{ chamado.titulo }}</h1>
+      <p>Chamado #{{ chamado.id }}</p>
+    </div>
+
+    <span class="status">{{ chamado.status }}</span>
+  </div>
+
+  <div class="info-grid">
+    <div>
+      <strong>Solicitante</strong>
+      <p>{{ chamado.solicitante }}</p>
+    </div>
+
+    <div>
+      <strong>E-mail</strong>
+      <p>{{ chamado.emailSolicitante }}</p>
+    </div>
+
+    <div>
+      <strong>Prioridade</strong>
+      <p>{{ chamado.prioridade }}</p>
+    </div>
+
+    <div>
+      <strong>Data de abertura</strong>
+      <p>{{ chamado.dataAbertura }}</p>
+    </div>
+  </div>
+
+  <div class="description">
+    <strong>Descrição</strong>
+    <p>{{ chamado.descricao }}</p>
+  </div>
+
+  <div class="status-update">
+    <label>Alterar status</label>
+
+    <div class="status-row">
+      <select [(ngModel)]="novoStatus">
+        <option *ngFor="let status of statusDisponiveis" [value]="status">
+          {{ status }}
+        </option>
+      </select>
+
+      <button type="button" (click)="atualizarStatus()">Atualizar</button>
+    </div>
+  </div>
+</div>

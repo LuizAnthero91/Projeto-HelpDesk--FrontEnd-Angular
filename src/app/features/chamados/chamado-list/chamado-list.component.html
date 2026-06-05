@@ -1,0 +1,44 @@
+<div class="page-header">
+  <div>
+    <h1>Chamados</h1>
+    <p>Lista de ocorrências abertas no sistema</p>
+  </div>
+
+  <a routerLink="/chamados/novo" class="btn-primary">Novo chamado</a>
+</div>
+
+<div *ngIf="carregando" class="alert info">Carregando chamados...</div>
+<div *ngIf="erro" class="alert error">{{ erro }}</div>
+
+<div class="table-card" *ngIf="!carregando && !erro">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Título</th>
+        <th>Solicitante</th>
+        <th>Status</th>
+        <th>Prioridade</th>
+        <th>Abertura</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let chamado of chamados">
+        <td>{{ chamado.id }}</td>
+        <td>{{ chamado.titulo }}</td>
+        <td>{{ chamado.solicitante }}</td>
+        <td><span class="badge">{{ chamado.status }}</span></td>
+        <td><span class="priority">{{ chamado.prioridade }}</span></td>
+        <td>{{ chamado.dataAbertura }}</td>
+        <td class="actions">
+          <a [routerLink]="['/chamados', chamado.id]">Ver</a>
+          <button type="button" (click)="deletarChamado(chamado.id)">Deletar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="chamados.length === 0" class="empty">Nenhum chamado encontrado.</div>
+</div>
